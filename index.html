@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trắc Nghiệm Ứng Dụng Đạo Hàm - Lớp 12C2 Tổ 4</title>
+  
+  <!-- Cấu hình MathJax cho công thức Toán dạng $...$ -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --primary-color: #2b6cb0;
+      --secondary-color: #319795;
+      --bg-color: #f7fafc;
+      --card-bg: #ffffff;
+      --text-color: #2d3748;
+      --correct-bg: #c6f6d5;
+      --correct-border: #38a169;
+      --incorrect-bg: #fed7d7;
+      --incorrect-border: #e53e3e;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .intro-card {
+      background: linear-gradient(135deg, #ebf8ff 0%, #e6fffa 100%);
+      border-left: 5px solid var(--primary-color);
+      border-radius: 8px;
+      padding: 20px 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .intro-card h2 {
+      color: var(--primary-color);
+      margin-top: 0;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      font-size: 1.4rem;
+    }
+
+    .member-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      padding: 0;
+      list-style-type: none;
+      margin-top: 15px;
+    }
+
+    .member-list li {
+      background-color: #ffffff;
+      padding: 8px 15px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      font-weight: 500;
+    }
+
+    .question-card {
+      background-color: var(--card-bg);
+      border-radius: 8px;
+      padding: 20px 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+
+    .question-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+    }
+
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      padding: 10px 15px;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .option-label:hover {
+      background-color: #edf2f7;
+    }
+
+    .option-label input[type="radio"] {
+      margin-right: 12px;
+      transform: scale(1.2);
+    }
+
+    .explanation-box {
+      display: none;
+      margin-top: 15px;
+      padding: 12px 18px;
+      background-color: #f7fafc;
+      border-left: 4px solid var(--secondary-color);
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .btn {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      margin: 5px;
+    }
+
+    .btn:hover {
+      background-color: #2b6cb0;
+    }
+
+    .btn-reset {
+      background-color: #718096;
+    }
+
+    .btn-reset:hover {
+      background-color: #4a5568;
+    }
+
+    .result-box {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      background-color: #ebf8ff;
+      border: 2px dashed var(--primary-color);
+      border-radius: 8px;
+      margin-bottom: 25px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    /* Traing thai dung/sai sau khi nop bai */
+    .correct-option {
+      background-color: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      font-weight: bold;
+    }
+
+    .incorrect-option {
+      background-color: var(--incorrect-bg) !important;
+      border-color: var(--incorrect-border) !important;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Phần giới thiệu -->
+  <div class="intro-card">
+    <h2>Lớp 12C2 - Tổ 4</h2>
+    <p>Bao gồm các thành viên như sau:</p>
+    <ul class="member-list">
+      <li>Hồ Ngọc Tuyết Kha</li>
+      <li>Phạm Hoàng Anh Tài</li>
+      <li>Nguyễn Ngọc Bảo Anh</li>
+      <li>Nguyễn Minh Hy</li>
+      <li>Nguyễn Thị Vân Anh</li>
+      <li>Nguyễn Bùi Trọng Nhân</li>
+      <li>Huỳnh Thanh Phúc</li>
+      <li>Huỳnh Minh Khoa</li>
+    </ul>
+  </div>
+
+  <h1 style="text-align: center; color: var(--primary-color); margin-bottom: 25px;">
+    Đề Ôn Tập Trắc Nghiệm: Chương I - Ứng Dụng Đạo Hàm
+  </h1>
+
+  <div id="result-box" class="result-box"></div>
+
+  <form id="quiz-form">
+    <!-- Câu 1 -->
+    <div class="question-card" id="q1-card">
+      <div class="question-title">
+        Câu 1. Cho hàm số $y = f(x)$ có đạo hàm trên $\mathbb{R}$ và $f'(x) = (x - 1)(x + 2)^2$ với mọi $x \in \mathbb{R}$. Hàm số đồng biến trên khoảng nào dưới đây?
+      </div>
+      <div class="options-group">
+        <label class="option-label"><input type="radio" name="q1" value="A"> A. $(-\infty; -2)$</label>
+        <label class="option-label"><input type="radio" name="q1" value="B"> B. $(-2; 1)$</label>
+        <label class="option-label"><input type="radio" name="q1" value="C"> C. $(1; +\infty)$</label>
+        <label class="option-label"><input type="radio" name="q1" value="D"> D. $(-\infty; 1)$</label>
+      </div>
+      <div class="explanation-box" id="q1-exp">
+        <strong>Hướng dẫn giải:</strong> Vì $(x + 2)^2 \ge 0$ với mọi $x \in \mathbb{R}$, nên $f'(x) \gt 0 \iff x - 1 \gt 0 \iff x \gt 1$. Hàm số đồng biến trên $(1; +\infty)$.
+      </div>
+    </div>
+
+    <!-- Câu 2 -->
+    <div class="question-card" id="q2-card">
+      <div class="question-title">
+        Câu 2. Cho hàm số $y = f(x)$ liên tục trên $\mathbb{R}$ và có đạo hàm $f'(x) \gt 0$ trên các khoảng $(-\infty; -1)$ và $(2; +\infty)$; $f'(x) \lt 0$ trên khoảng $(-1; 2)$. Số điểm cực trị của hàm số đã cho là:
+      </div>
+      <div class="options-group">
+        <label class="option-label"><input type="radio" name="q2" value="A"> A. $0$</label>
+        <label class="option-label"><input type="radio" name="q2" value="B"> B. $1$</label>
+        <label class="option-label"><input type="radio" name="q2" value="C"> C. $2$</label>
+        <label class="option-label"><input type="radio" name="q2" value="D"> D. $3$</label>
+      </div>
+      <div class="explanation-box" id="q2-exp">
+        <strong>Hướng dẫn giải:</strong> Đạo hàm đổi dấu tại $x = -1$ (từ dương sang âm) và tại $x = 2$ (từ âm sang dương). Vậy hàm số có $2$ điểm cực trị.
+      </div>
+    </div>
+
+    <!-- Câu 3 -->
+    <div class="question-card" id="q3-card">
+      <div class="question-title">
+        Câu 3. Giá trị nhỏ nhất của hàm số $f(x) = x^3 - 3x + 2$ trên đoạn $[0; 2]$ là:
+      </div>
+      <div class="options-group">
+        <label class="option-label"><input type="radio" name="q3" value="A"> A. $0$</label>
+        <label class="option-label"><input type="radio" name="q3" value="B"> B. $2$</label>
+        <label class="option-label"><input type="radio" name="q3" value="C"> C. $4$</label>
+        <label class="option-label"><input type="radio" name="q3" value="D"> D. $-2$</label>
+      </div>
+      <div class="explanation-box" id="q3-exp">
+        <strong>Hướng dẫn giải:</strong> $f'(x) = 3x^2 - 3 = 0 \iff x = \pm 1$. Trên đoạn $[0; 2]$, xét các giá trị: $f(0) = 2$, $f(1) = 0$, $f(2) = 4$. Do đó giá trị nhỏ nhất là $0$.
+      </div>
+    </div>
+
+    <!-- Câu 4 -->
+    <div class="question-card" id="q4-card">
+      <div class="question-title">
+        Câu 4. Tìm giá trị lớn nhất $M$ của hàm số $y = \frac{2x + 1}{x + 1}$ trên đoạn $[1; 3]$.
+      </div>
+      <div class="options-group">
+        <label class="option-label"><input type="radio" name="q4" value="A"> A. $M = \frac{3}{2}$</label>
+        <label class="option-label"><input type="radio" name="q4" value="B"> B. $M = \frac{7}{4}$</label>
+        <label class="option-label"><input type="radio" name="q4" value="C"> C. $M = 2$</label>
+        <label class="option-label"><input type="radio" name="q4" value="D"> D. $M = \frac{5}{3}$</label>
+      </div>
+      <div class="explanation-box" id="q4-exp">
+        <strong>Hướng dẫn giải:</strong> Đạo hàm $y' = \frac{1}{(x + 1)^2} \gt 0$ với mọi $x \in [1; 3]$. Hàm số đồng biến trên $[1; 3]$ nên giá trị lớn nhất đạt tại $x = 3$: $y(3) = \frac{7}{4}$.
+      </div>
+    </div>
+
+    <!-- Câu 5 -->
+    <div class="question-card" id="q5-card">
+      <div class="question-title">
+        Câu 5. Tiệm cận đứng của đồ thị hàm số $y = \frac{3x - 2}{x + 4}$ là đường thẳng có phương trình:
+      </div>
+      <div class="options-group">
+        <label class="option-label"><input type="radio" name="q5" value="A"> A. $x = 3$</label>
+        <label class="option-label"><input type="radio" name="q5" value="B"> B. $y = 3$</label>
+        <label class="option-label"><input type="radio" name="q5" value="C"> C. $x = -4$</label>
+        <label class="option-label"><input type="radio" name="q5" value="D"> D. $y = -4$</label>
+      </div>
+      <div class="explanation-box" id="q5-exp">
+        <strong>Hướng dẫn giải:</strong> Mẫu số bằng $0$ tại $x = -4$ và $\lim_{x \to -4} y = \infty$, do đó tiệm cận đứng là $x = -4$.
+      </div>
+    </div>
+
+    <!-- Câu 6 -->
+    <div class="question-card" id="q6-card">
+      <div class="question-title">
+        Câu 6. Đường tiệm cận xiên của đồ thị hàm số $y = x - 2 + \frac{1}{x - 1}$ là đường thẳng:
+      </div>
+      <div class="options-group">
+        <label class="option-label"><input type="radio" name="q6" value="A"> A. $y = x - 2$</label>
+        <label class="option-label"><input type="radio" name="q6" value="B"> B. $y = x - 1$</label>
+        <label class="option-label"><input type="radio" name="q6" value="C"> C. $y = x + 2$</label>
+        <label class="option-label"><input type="radio" name="q6" value="D"> D. $x = 1$</label>
+      </div>
+      <div class="explanation-box" id="q6-exp">
+        <strong>Hướng dẫn giải:</strong> Khi $x \to \pm \infty$, $\frac{1}{x - 1} \to 0$, do đó đồ thị hàm số có tiệm cận xiên là $y = x - 2$.
+      </div>
+    </div>
+
+    <!-- Câu 7 -->
+    <div class="question-card" id="q7-card">
+      <div class="question-title">
+        Câu 7. Đồ thị hàm số bậc ba có nhánh phải đi lên và cắt trục tung tại điểm có tung độ âm là của hàm số nào?
+      </div>
+      <div class="options-group">
+        <label class="option-label"><input type="radio" name="q7" value="A"> A. $y = -x^3 + 3x - 1$</label>
+        <label class="option-label"><input type="radio" name="q7" value="B"> B. $y = x^3 - 3x - 1$</label>
+        <label class="option-label"><input type="radio" name="q7" value="C"> C. $y = x^3 - 3x + 1$</label>
+        <label class="option-label"><input type="radio" name="q7" value="D"> D. $y = -x^3 + 3x + 1$</label>
+      </div>
+      <div class="explanation-box" id="q7-exp">
+        <strong>Hướng dẫn giải:</strong> Nhánh phải đi lên nên hệ số $a \gt 0$; đồ thị cắt $Oy$ tại điểm có tung độ âm nên $c = -1 \lt 0$. Chọn hàm số $y = x^3 - 3x - 1$.
+      </div>
+    </div>
+
+    <!-- Câu 8 -->
+    <div class="question-card" id="q8-card">
+      <div class="question-title">
+        Câu 8. Hàm số nào sau đây nghịch biến trên toàn bộ tập xác định của nó?
+      </div>
+      <div class="options-group">
+        <label class="option-label"><input type="radio" name="q8" value="A"> A. $y = \frac{x + 1}{x - 2}$</label>
+        <label class="option-label"><input type="radio" name="q8" value="B"> B. $y = x^3 + 3x$</label>
+        <label class="option-label"><input type="radio" name="q8" value="C"> C. $y = -x^3 - 3x^2 - 9x + 1$</label>
+        <label class="option-label"><input type="radio" name="q8" value="D"> D. $y = -x^3 + 3x$</label>
+      </div>
+      <div class="explanation-box" id="q8-exp">
+        <strong>Hướng dẫn giải:</strong> Xét $y = -x^3 - 3x^2 - 9x + 1$, ta có $y' = -3x^2 - 6x - 9 = -3(x + 1)^2 - 6 \lt 0$ với mọi $x \in \mathbb{R}$.
+      </div>
+    </div>
+
+    <!-- Câu 9 -->
+    <div class="question-card" id="q9-card">
+      <div class="question-title">
+        Câu 9. Một chất điểm chuyển động theo quy luật $s(t) = -t^3 + 6t^2 + 9t$ ($t$ tính bằng giây, $s$ tính bằng mét). Thời điểm $t$ mà vận tốc đạt giá trị lớn nhất là:
+      </div>
+      <div class="options-group">
+        <label class="option-label"><input type="radio" name="q9" value="A"> A. $t = 2\text{ (s)}$</label>
+        <label class="option-label"><input type="radio" name="q9" value="B"> B. $t = 3\text{ (s)}$</label>
+        <label class="option-label"><input type="radio" name="q9" value="C"> C. $t = 4\text{ (s)}$</label>
+        <label class="option-label"><input type="radio" name="q9" value="D"> D. $t = 6\text{ (s)}$</label>
+      </div>
+      <div class="explanation-box" id="q9-exp">
+        <strong>Hướng dẫn giải:</strong> Vận tốc $v(t) = s'(t) = -3t^2 + 12t + 9$. Đây là hàm bậc hai có $a = -3 \lt 0$, đạt giá trị lớn nhất tại đỉnh $t = -\frac{12}{2(-3)} = 2\text{ (s)}$.
+      </div>
+    </div>
+
+    <!-- Câu 10 -->
+    <div class="question-card" id="q10-card">
+      <div class="question-title">
+        Câu 10. Làm một chiếc hộp không nắp từ tấm tôn hình vuông cạnh $6\text{ (dm)}$ bằng cách cắt ở 4 góc 4 hình vuông cạnh $x\text{ (dm)}$. Giá trị $x$ để thể tích hộp lớn nhất là:
+      </div>
+      <div class="options-group">
+        <label class="option-label"><input type="radio" name="q10" value="A"> A. $x = 1\text{ (dm)}$</label>
+        <label class="option-label"><input type="radio" name="q10" value="B"> B. $x = 2\text{ (dm)}$</label>
+        <label class="option-label"><input type="radio" name="q10" value="C"> C. $x = 3\text{ (dm)}$</label>
+        <label class="option-label"><input type="radio" name="q10" value="D"> D. $x = 1,5\text{ (dm)}$</label>
+      </div>
+      <div class="explanation-box" id="q10-exp">
+        <strong>Hướng dẫn giải:</strong> Thể tích $V(x) = x(6 - 2x)^2 = 4x(3 - x)^2$ với $0 \lt x \lt 3$. Ta có $V'(x) = 4(3 - x)(1 - 3x) = 0 \implies x = 1\text{ (dm)}$.
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btn" onclick="submitQuiz()">Nộp Bài & Chấm Điểm</button>
+      <button type="button" class="btn btn-reset" onclick="resetQuiz()">Làm Lại</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  const correctAnswers = {
+    q1: 'C',
+    q2: 'C',
+    q3: 'A',
+    q4: 'B',
+    q5: 'C',
+    q6: 'A',
+    q7: 'B',
+    q8: 'C',
+    q9: 'A',
+    q10: 'A'
+  };
+
+  function submitQuiz() {
+    let score = 0;
+    const total = Object.keys(correctAnswers).length;
+
+    for (let key in correctAnswers) {
+      const selected = document.querySelector(`input[name="${key}"]:checked`);
+      const card = document.getElementById(`${key}-card`);
+      const expBox = document.getElementById(`${key}-exp`);
+      const labels = card.querySelectorAll('.option-label');
+
+      // Reset style cu
+      labels.forEach(lbl => {
+        lbl.classList.remove('correct-option', 'incorrect-option');
+      });
+
+      const correctVal = correctAnswers[key];
+
+      labels.forEach(lbl => {
+        const input = lbl.querySelector('input');
+        if (input.value === correctVal) {
+          lbl.classList.add('correct-option');
+        }
+        if (selected && selected.value === input.value && selected.value !== correctVal) {
+          lbl.classList.add('incorrect-option');
+        }
+      });
+
+      if (selected && selected.value === correctVal) {
+        score++;
+      }
+
+      // Hien thi huong dan gia i
+      expBox.style.display = 'block';
+    }
+
+    // Hien thi ket qua
+    const resultBox = document.getElementById('result-box');
+    resultBox.style.display = 'block';
+    resultBox.innerHTML = `Kết quả của bạn: ${score}/${total} điểm (${(score/total*100).toFixed(0)}%)`;
+
+    // Trigger MathJax cap nhat lai cong thuc trong loi gia i neu co
+    if (window.MathJax) {
+      MathJax.typesetPromise();
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetQuiz() {
+    document.getElementById('quiz-form').reset();
+    document.getElementById('result-box').style.display = 'none';
+
+    for (let key in correctAnswers) {
+      const card = document.getElementById(`${key}-card`);
+      const expBox = document.getElementById(`${key}-exp`);
+      const labels = card.querySelectorAll('.option-label');
+
+      labels.forEach(lbl => {
+        lbl.classList.remove('correct-option', 'incorrect-option');
+      });
+      expBox.style.display = 'none';
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
